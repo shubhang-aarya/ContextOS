@@ -1,0 +1,118 @@
+{
+  "manifest_version": 3,
+  "name": "ContextOS",
+  "version": "0.1.0",
+  "description": "Switch AIs. Keep Momentum. — Carry your conversation context across AI models in one click.",
+
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "tabs",
+    "scripting",
+    "activeTab",
+    "alarms"
+  ],
+
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://grok.com/*",
+    "https://copilot.microsoft.com/*"
+  ],
+
+  "background": {
+    "service_worker": "service-worker/sw.js"
+  },
+
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "shared/constants.js",
+        "shared/utils.js",
+        "content-scripts/extractor-core.js",
+        "content-scripts/injector-core.js",
+        "content-scripts/adapters/chatgpt.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "shared/constants.js",
+        "shared/utils.js",
+        "content-scripts/extractor-core.js",
+        "content-scripts/injector-core.js",
+        "content-scripts/adapters/claude.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "shared/constants.js",
+        "shared/utils.js",
+        "content-scripts/extractor-core.js",
+        "content-scripts/injector-core.js",
+        "content-scripts/adapters/gemini.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://grok.com/*"
+      ],
+      "js": [
+        "shared/constants.js",
+        "shared/utils.js",
+        "content-scripts/extractor-core.js",
+        "content-scripts/injector-core.js",
+        "content-scripts/adapters/grok.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://copilot.microsoft.com/*"
+      ],
+      "js": [
+        "shared/constants.js",
+        "shared/utils.js",
+        "content-scripts/extractor-core.js",
+        "content-scripts/injector-core.js",
+        "content-scripts/adapters/copilot.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}
